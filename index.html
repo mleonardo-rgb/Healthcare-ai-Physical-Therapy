@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rehab Coach AI Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AI In Healthcare Prototype</p>
+          <h1>Rehab Coach for At-Home Physical Therapy</h1>
+          <p class="hero-text">
+            A recovery assistant inspired by the paper’s ACL rehab scenario:
+            progress tracking, exercise guidance, encouragement, questions for an
+            expert coach, and a clear path to human support when symptoms look risky.
+          </p>
+          <div class="hero-actions">
+            <button id="startSessionBtn" class="primary">Start Today’s Session</button>
+            <button id="resetBtn" class="secondary">Reset Demo Data</button>
+          </div>
+        </div>
+        <section class="patient-card">
+          <p class="card-label">Active Persona</p>
+          <h2>Sarah, 29</h2>
+          <p>Post-op ACL reconstruction</p>
+          <ul class="stats">
+            <li><span>Goal</span><strong>Restore confidence + form</strong></li>
+            <li><span>Main fear</span><strong>Reinjuring her knee</strong></li>
+            <li><span>Today</span><strong id="todayTarget">3 exercises planned</strong></li>
+          </ul>
+        </section>
+      </header>
+
+      <main class="grid">
+        <section class="panel progress-panel">
+          <div class="panel-head">
+            <div>
+              <p class="card-label">Recovery Progress</p>
+              <h2>Today’s adherence tracker</h2>
+            </div>
+            <span id="progressPercent" class="badge">0%</span>
+          </div>
+          <div class="progress-track" aria-label="Progress bar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <div id="streakCopy" class="streak">0 of 3 exercises completed</div>
+          <div id="achievements" class="achievement-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="card-label">Exercise Coach</p>
+              <h2>Guided home program</h2>
+            </div>
+          </div>
+          <div id="exerciseList" class="exercise-list"></div>
+        </section>
+
+        <section class="panel chat-panel">
+          <div class="panel-head">
+            <div>
+              <p class="card-label">Ask The Coach</p>
+              <h2>PT question bar</h2>
+            </div>
+          </div>
+          <div id="chatLog" class="chat-log" aria-live="polite"></div>
+          <form id="chatForm" class="chat-form">
+            <input
+              id="chatInput"
+              type="text"
+              placeholder="Ask about pain, form, scheduling, or your exercises"
+              autocomplete="off"
+            />
+            <button class="primary" type="submit">Send</button>
+          </form>
+        </section>
+
+        <section class="panel camera-panel">
+          <div class="panel-head">
+            <div>
+              <p class="card-label">Camera-Assisted Check</p>
+              <h2>Prototype form feedback</h2>
+            </div>
+            <span class="badge subtle">Webcam optional</span>
+          </div>
+          <div class="camera-layout">
+            <video id="cameraFeed" autoplay muted playsinline></video>
+            <div class="camera-controls">
+              <label>
+                Exercise
+                <select id="cameraExercise"></select>
+              </label>
+              <label>
+                What did you notice?
+                <select id="cameraIssue">
+                  <option value="steady">Movement felt steady</option>
+                  <option value="quad-lag">Leg dropped during raise</option>
+                  <option value="hip-rocking">Hips were rocking</option>
+                  <option value="pain-spike">Sharp pain increased</option>
+                  <option value="unsure">Unsure if form was correct</option>
+                </select>
+              </label>
+              <div class="camera-actions">
+                <button id="cameraStartBtn" class="secondary" type="button">Start Camera</button>
+                <button id="cameraStopBtn" class="secondary" type="button">Stop Camera</button>
+                <button id="cameraAnalyzeBtn" class="primary" type="button">Analyze Form</button>
+              </div>
+              <div id="cameraFeedback" class="camera-feedback">
+                Start the camera or use the selector above to simulate a quick form audit.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel alert-panel">
+          <div class="panel-head">
+            <div>
+              <p class="card-label">Human Support</p>
+              <h2>Escalation and safety</h2>
+            </div>
+          </div>
+          <div id="riskBanner" class="risk-banner safe">
+            No urgent concerns detected. The coach will flag severe pain, swelling, instability,
+            popping, or worsening symptoms for human review.
+          </div>
+          <div class="support-actions">
+            <button id="humanHelpBtn" class="primary" type="button">Request Human Follow-Up</button>
+            <button id="exportSummaryBtn" class="secondary" type="button">Create Session Summary</button>
+          </div>
+          <pre id="sessionSummary" class="session-summary"></pre>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
